@@ -1,0 +1,6 @@
+['fp','rail','encl'].forEach(k=>defs[k]={label:{fp:'Footprint',rail:'DIN rail',encl:'Enclosure'}[k],cat:'Panel',hidden:1,props:{},a:[]});
+function cardDef(t,N){const k='card_'+t+'_'+N;defs[k]=defs[k]||{label:t+' card, '+N+' channels',cat:'PLC',hidden:1,box:[130,(N+1)*15+20],props:{rack:'1',slot:'1'},a:Array.from({length:N+1},(_,i)=>[i<N?''+(i+1):'COM',-120,(i-N/2)*30])};PRE[k]='A';return k}
+function drawExtra(g,l,t,n){if(n.type[0]!=='c'){box(g,-n.w/2,-n.h/2,n.w,n.h);if(n.type==='rail')l(-n.w/2,0,n.w/2,0).setAttribute('stroke-dasharray','8 4');else t(n.label,0,n.type==='encl'?-n.h/2-8:4);return}
+const[,type,num]=n.type.split('_'),N=+num;box(g,-100,-N*15-35,230,N*30+50);t(type+' card  rack '+n.props.rack+' slot '+n.props.slot,15,-N*15-18);for(let i=0;i<=N;i++){const y=(i-N/2)*30,c=n.io?.[i];l(-120,y,-100,y);t(i<N?i+1:'COM',-88,y+4);if(i<N){t('%'+{DI:'I',DO:'Q',AI:'IW',AO:'QW'}[type]+n.props.rack+'.'+n.props.slot+'.'+i,-48,y+4);t(c?(c.tag+' '+c.desc).slice(0,22):'Spare',55,y+4)}}}
+const DIM={breaker:[54,85],br3:[105,165],isolator:[70,90],is3:[105,130],fuse:[18,80],fu3:[54,80],contactor:[45,85],km3:[45,85],coil:[18,85],overload:[45,75],ol3:[45,75],relay:[70,100],vfd:[130,250],meter:[96,96],terminal:[30,45]};
+function dimOf(n){const m=/^strip(\d+)$/.exec(n.type);return DIM[n.type]||(m&&[m[1]*6,45])||(/^card/.test(n.type)&&[35,100])}

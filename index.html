@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-Design 360 v0.12</title>
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<header><div><b>E-DESIGN 360</b> <span class="muted" style="color:#c5d3e1">Professional Electrical Drawing Workspace · v0.12</span></div><div><button onclick="newProject()">New</button> <button onclick="save()">Save JSON</button> <button onclick="document.querySelector('#open').click()">Open</button> <button onclick="exportSVG()">SVG</button> <button onclick="exportDXF()">DXF</button> <button onclick="exportBOM()">BOM CSV</button> <button class="primary" onclick="print()">PDF / Print</button><input id="open" type="file" accept=".json" hidden onchange="openFile(event)"></div></header>
+<main><aside class="panel">
+<div class="section"><h3>Project & Sheets</h3><div class="field"><label>Project name</label><input id="pname" value="Electrical Project" oninput="project.name=this.value;titleBlock()"></div><div class="field"><label>Drawing sheet</label><select id="sheet" onchange="switchSheet(+this.value)"></select></div><button onclick="addSheet()">+ Add sheet</button> <button onclick="renameSheet()">Rename</button> <button onclick="delSheet()">Delete sheet</button></div>
+<div class="section"><h3>Template library</h3><div id="templates"></div></div>
+<div class="section"><h3>IEC-inspired symbols</h3><div id="symbols"></div></div>
+<div class="section"><h3>Drawing tools</h3><button id="selTool" class="active" onclick="setTool('select')">Select / Move</button> <button id="wireTool" onclick="setTool('wire')">Connect wire</button><button onclick="duplicate()">Duplicate</button><button onclick="rotate()">Rotate</button><button onclick="del()">Delete</button><button onclick="undo()">Undo</button><p class="muted">Ctrl-click multiple components to select. In Wire mode click a blue anchor, then another component anchor.</p></div>
+<div class="section"><h3>Custom templates</h3><button class="primary" onclick="saveTemplate()">Save selected as template</button><button onclick="exportTemplates()">Export library</button><button onclick="document.querySelector('#tplfile').click()">Import library</button><input id="tplfile" type="file" accept=".json" hidden onchange="importTemplates(event)"><button onclick="createUserSymbol()">＋ Create symbol</button><button onclick="exportSymbols()">Export symbols</button></div>
+</aside>
+<section class="workspace"><div class="toolbar"><button onclick="setTool('select')">↖ Select</button><button onclick="setTool('wire')">／ Wire</button><button onclick="toggleGrid()">Toggle grid</button><button onclick="setTool('junction')">＋ Junction</button><button onclick="renumberWires()">Renumber wires</button><button onclick="showBOM()">BOM</button><button onclick="showNets()">Nets</button><button onclick="showCableSchedule()">Cable schedule</button><button onclick="showIOList()">I/O list</button><button onclick="validate()">ERC checks</button><button onclick="showTerminalStrip()">Terminal strips</button><button onclick="showCableEngineering()">Cable engineering</button><button onclick="showCalculators()">Calculators</button><button onclick="updateCrossRefs()">Auto cross-refs</button><button onclick="redo()">Redo</button><button onclick="setZoom(zoom/1.2)">Zoom −</button><button onclick="setZoom(zoom*1.2)">Zoom +</button><button onclick="setZoom()">Fit</button><button onclick="paper()">Dark / paper</button><button onclick="addStrip()">Terminal strip</button><button onclick="cableDialog()">Cable sizing</button><button onclick="about()">About</button><span style="flex:1"></span><span class="muted">A3 landscape · 10-unit snap</span></div><div class="wrap" id="wrap"><div class="sheet"><svg id="svg" viewBox="0 0 1200 850"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e8edf2" stroke-width=".8"/></pattern></defs><rect id="gridbg" width="1200" height="850" fill="url(#grid)"/><g id="wires"></g><g id="nodes"></g><g id="tb" transform="translate(750 742)"><rect width="420" height="88" fill="white" stroke="#111"/><path d="M0 28H420M0 58H420M270 28V88M345 28V88" stroke="#555" fill="none"/><text id="tbname" x="8" y="19" font-size="13" font-weight="bold">Electrical Project</text><text id="tbtitle" x="8" y="47" font-size="12">Single Line Diagram</text><text id="tbcompany" x="8" y="76" font-size="10">Company / Plant</text><text id="tbno" x="278" y="45" font-size="10">EL-001</text><text id="tbrev" x="353" y="45" font-size="10">Rev 00</text><text id="tbdate" x="278" y="76" font-size="9"></text></g></svg></div></div><div class="status" id="status">Ready — choose a template or symbol.</div></section>
+<aside class="panel right"><h3>Properties / Drawing data</h3><div class="tabs"><button onclick="rightTab='props';rightRender()">Properties</button><button onclick="rightTab='title';rightRender()">Title block</button><button onclick="rightTab='rev';rightRender()">Revisions</button></div><div id="right"></div><div class="card"><b>Basic validation</b><div id="checks" class="muted">Not run.</div></div><div class="card"><b>Cross-sheet references</b><div id="xrefs" class="muted">No references.</div></div><div class="card"><b>Bill of materials</b><div id="bom" class="muted">Use BOM to generate equipment list.</div></div></aside></main>
+<div id="modal" class="modal"><div class="dialog"><h3>Save selected template</h3><div class="field"><label>Name</label><input id="tplname"></div><div class="field"><label>Category</label><select id="tplcat"><option>SLD</option><option>Motor Control</option><option>Protection</option><option>Distribution</option><option>Custom</option></select></div><div class="field"><label>Description</label><input id="tpldesc"></div><button onclick="modal.classList.remove('show')">Cancel</button> <button class="primary" onclick="confirmTemplate()">Save template</button></div></div>
+<div id="printall"></div>
+<script src="js/core.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/cable-sizing.js"></script>
+<script src="js/panel-symbols.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/render.js"></script>
+<script src="js/editing.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/dxf.js"></script>
+<script src="js/user-symbols.js"></script>
+<script src="js/nets.js"></script>
+<script src="js/schedules.js"></script>
+<script src="js/calculators.js"></script>
+<script src="js/project-io.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/plc-panel.js"></script>
+<script src="js/router.js"></script>
+<script src="js/wire-overlay.js"></script>
+</body></html>

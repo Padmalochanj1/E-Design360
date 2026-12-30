@@ -1,0 +1,10 @@
+function dxfText(){const o=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC','0','SECTION','2','ENTITIES'];const add=(...v)=>o.push(...v.map(String));
+project.sheets.forEach((sh,i)=>{const walk=(e,m,layer)=>{const v=k=>+e.getAttribute(k)||0,tr=e.getAttribute('transform')||'';for(const[,f,args]of tr.matchAll(/(translate|rotate)\(([^)]*)\)/g)){const[x,y=0]=args.trim().split(/[ ,]+/).map(Number);m=f==='translate'?m.translate(x,y):m.rotate(x)}
+layer={wires:'WIRES',nodes:'SYMBOLS',tb:'TITLE',frame:'TITLE'}[e.id]||layer;const P=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(m);return{x:+(p.x+i*1300).toFixed(2),y:+(-p.y).toFixed(2)}},line=(a,b)=>add(0,'LINE',8,layer,10,a.x,20,a.y,11,b.x,21,b.y),t=e.tagName;
+if(t==='line')line(P(v('x1'),v('y1')),P(v('x2'),v('y2')));
+else if(t==='circle'){const c=P(v('cx'),v('cy'));add(0,'CIRCLE',8,layer,10,c.x,20,c.y,40,v('r'))}
+else if(t==='rect'){const x=v('x'),y=v('y'),X=x+v('width'),Y=y+v('height'),c=[P(x,y),P(X,y),P(X,Y),P(x,Y)];c.forEach((p,k)=>line(p,c[(k+1)%4]))}
+else if(t==='path'){let x=0,y=0;for(const[,c,args]of e.getAttribute('d').matchAll(/([MLHVA])([^MLHVA]*)/g)){const n=args.trim().split(/[ ,]+/).map(Number),X=c==='V'?x:c==='A'?n[5]:n[0],Y=c==='H'?y:c==='V'?n[0]:c==='A'?n[6]:n[1];if(c==='A'){const cx=(x+X)/2;let last=P(x,y);for(let k=1;k<=6;k++){const q=Math.PI*k/6,p=P(cx+(x-cx)*Math.cos(q),y-n[0]*Math.sin(q));line(last,p);last=p}}else if(c!=='M')line(P(x,y),P(X,Y));x=X;y=Y}}
+else if(t==='text'&&e.textContent){const p=P(v('x'),v('y')),al={middle:1,end:2}[e.getAttribute('text-anchor')];add(0,'TEXT',8,'TEXT',10,p.x,20,p.y,40,v('font-size')||(e.closest('#nodes')?11:10),1,e.textContent.replace(/[\r\n]/g,' ').replace(/→/g,'->').replace(/[^\x20-\x7e]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).padStart(4,'0').toUpperCase()));if(al)add(72,al,11,p.x,21,p.y)}
+if(t!=='style')[...e.children].forEach(c=>walk(c,m,layer))};walk(sheetSVG(i),new DOMMatrix(),'0')});add(0,'ENDSEC',0,'EOF');return o.join('\r\n')}
+function exportDXF(){download(dxfText(),project.number+'.dxf','application/dxf')}

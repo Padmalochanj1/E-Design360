@@ -1,0 +1,49 @@
+*{box-sizing:border-box}body{margin:0;font:13px Segoe UI,Arial;color:#172235;background:#edf1f6}header{background:#14283f;color:white;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;align-items:center}header b{color:#76c8ff;font-size:18px}button{border:1px solid #d5deea;background:white;border-radius:6px;padding:7px 9px;cursor:pointer;font-weight:600;font-size:12px}button:hover,.active{background:#e6f2fc;border-color:#1673b8}button.primary{background:#1769aa;color:white;border-color:#1769aa}main{height:calc(100vh - 54px);display:grid;grid-template-columns:225px 1fr 270px}.panel{background:white;overflow:auto;padding:12px;border-right:1px solid #d5deea}.right{border:0;border-left:1px solid #d5deea}.section{border-bottom:1px solid #e1e7ef;padding-bottom:12px;margin-bottom:12px}h3{font-size:11px;text-transform:uppercase;color:#52647a;letter-spacing:.7px;margin:4px 0 9px}.item{border:1px solid #dce4ed;border-radius:7px;padding:8px;margin:6px 0;cursor:pointer}.item:hover{background:#f3f9ff;border-color:#1673b8}.item b{display:block}.muted{font-size:11px;color:#68788c;line-height:1.5}.field{margin:8px 0}.field label{display:block;font-size:11px;font-weight:bold;margin-bottom:4px;color:#52647a}input,select,textarea{width:100%;padding:7px;border:1px solid #d5deea;border-radius:5px;font:12px Arial}.toolbar{background:white;border-bottom:1px solid #d5deea;padding:7px;display:flex;gap:5px;flex-wrap:wrap}.workspace{min-width:0;display:flex;flex-direction:column}.wrap{flex:1;overflow:auto;padding:18px;background:#e7edf4}.sheet{width:1200px;height:850px;background:white;margin:auto;box-shadow:0 2px 15px #20304022}svg{width:100%;height:100%;display:block;touch-action:none}.node{cursor:move}.node .shape{fill:white;stroke:#182638;stroke-width:2}.node.sel .shape{stroke:#0782d4;stroke-width:3}.node text{font:12px Arial;fill:#111;pointer-events:none}.node .tag{font-weight:bold}.anchor{fill:white;stroke:#087ac4;stroke-width:1.5;opacity:0}.node:hover .anchor,.node.sel .anchor{opacity:1}#wires path{fill:none;stroke:#182638;stroke-width:2;stroke-linejoin:round;cursor:pointer}#wires path.sel{stroke:#0782d4;stroke-width:4}.status{background:white;padding:5px 10px;font-size:10px;color:#68788c;border-top:1px solid #d5deea}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{font-size:11px}.card{border:1px solid #dce4ed;border-radius:7px;padding:9px;margin:7px 0}.modal{display:none;position:fixed;inset:0;background:#10243c88;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:white;padding:18px;border-radius:10px;width:min(500px,90vw)}@media(max-width:1000px){main{grid-template-columns:190px 1fr}.right{position:fixed;right:0;bottom:0;width:min(270px,70vw);max-height:45vh;z-index:30;border-top:1px solid #1673b8}}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}main{grid-template-columns:140px 1fr;height:calc(100vh - 90px)}.wrap{padding:6px}}
+@media print{header,.panel,.toolbar,.status{display:none!important}main{display:block;height:auto}.wrap{padding:0;background:white}.sheet{width:100%;height:auto;aspect-ratio:1200/850;box-shadow:none}}
+#printall{display:none}@page{size:A3 landscape;margin:5mm}@media print{main,.modal{display:none!important}#printall{display:block}#printall svg{width:100%;height:98vh;break-after:page}}
+@media screen{
+:root{color-scheme:dark;--bg:#081222;--panel:#0d1a2e;--raise:#13243d;--line:#213b5c;--ink:#e6f3ff;--mut:#8eabc9;--cy:#38e1ff;--amb:#ffb648}
+body{background:var(--bg);color:var(--ink);font:13px Bahnschrift,'Segoe UI',sans-serif}
+header{background:var(--panel);border-bottom:2px solid;border-image:linear-gradient(90deg,var(--amb) 18%,var(--cy) 18%,transparent) 1}
+header b{color:var(--cy);letter-spacing:3px;text-shadow:0 0 14px #38e1ff88}
+button,input,select,textarea{background:var(--raise);color:var(--ink);border:1px solid var(--line);font-family:inherit}
+button{border-radius:3px;transition:border-color .15s,box-shadow .15s}
+button:hover,.active{background:#173352;border-color:var(--cy);box-shadow:0 0 9px #38e1ff55}
+button.primary{background:var(--cy);border-color:var(--cy);color:#06182a}
+button.primary:hover{background:#8aefff}
+:focus-visible{outline:2px solid var(--amb);outline-offset:1px}
+.panel,.toolbar,.status{background:var(--panel);border-color:var(--line)}
+h3{color:var(--ink);font-size:13px;text-transform:none;letter-spacing:.3px;border-left:3px solid var(--amb);padding-left:8px}
+.section{border-color:var(--line)}
+.muted,.field label,.status{color:var(--mut)}
+.card,.item,.dialog{background:var(--raise);border-color:var(--line)}
+.item:hover{background:#173352;border-color:var(--cy);box-shadow:0 0 9px #38e1ff44}
+.wrap{background:radial-gradient(ellipse at 50% 40%,#122a48,var(--bg) 75%)}
+.sheet{border:1px solid #2d5b80;box-shadow:0 0 40px #38e1ff22}
+.modal{background:#040a16cc;backdrop-filter:blur(4px)}
+.dialog{border:1px solid var(--cy)}
+#symbols{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#symbols .item{margin:0;padding:5px;text-align:center;font-size:11px;line-height:1.25}
+.thumb{width:100%;height:46px;pointer-events:none}
+.thumb .shape{fill:none;stroke:#bfe9ff;stroke-width:2}.thumb line{stroke:#bfe9ff}.thumb text{fill:var(--ink)}
+.sheet .node.sel line,.sheet .node.sel .shape{stroke:#0782d4}
+body:not(.paper) .sheet{background:#091526}
+body:not(.paper) .sheet pattern path{stroke:#152b47}
+body:not(.paper) .sheet .node .shape{fill:#10233b;stroke:#bfe9ff}
+body:not(.paper) .sheet .node line{stroke:#bfe9ff}
+body:not(.paper) .sheet .node text,body:not(.paper) .sheet #tb text{fill:var(--ink)}
+body:not(.paper) .sheet #wires path{stroke:var(--cy)}
+body:not(.paper) .sheet #wires text{fill:#7df9c1}
+body:not(.paper) .sheet #wires circle{fill:var(--cy);stroke:#091526}
+body:not(.paper) .sheet #tb rect{fill:#0d1c31;stroke:#4d87a8}
+body:not(.paper) .sheet #tb path{stroke:#2e5675}
+body:not(.paper) .sheet .anchor{fill:#091526;stroke:var(--amb)}
+body:not(.paper) .sheet .node.sel line,body:not(.paper) .sheet .node.sel .shape,body:not(.paper) .sheet #wires path.sel{stroke:var(--amb)}
+}
+@media screen and (max-width:1000px){#symbols{grid-template-columns:1fr}}
+@media screen{.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;height:auto;overflow:visible;position:relative;z-index:20}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;padding:5px 10px;border:1px solid var(--line);border-radius:3px}.menu>div{position:absolute;top:100%;left:0;display:flex;flex-direction:column;min-width:190px;padding:4px;background:var(--raise);border:1px solid var(--cy)}.menu button{text-align:left}
+.sheet .anchor{r:6px;cursor:crosshair}body.wiring .sheet .anchor{opacity:1}#symbols .item[hidden]{display:none}
+.wrap{position:relative}.empty{position:absolute;top:45%;left:0;right:0;text-align:center;font-size:16px;color:#5f86ad;pointer-events:none}}
+@media screen{body:not(.paper) .sheet #frame line,body:not(.paper) .sheet #frame rect{stroke:#4d87a8}body:not(.paper) .sheet #frame text{fill:var(--ink)}}
+@media screen{.sheet #wires path.net{stroke:#ff5fa2!important;stroke-width:3.5}}
