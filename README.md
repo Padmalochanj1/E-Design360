@@ -1,5 +1,8 @@
 # E-Design 360 v0.12
 
+## Circuit simulation
+Place a voltage source, resistors, inductors and capacitors from the Simulation symbols, wire a closed circuit, and select Simulate. Values accept suffixes, such as `4.7k`, `10 mH` or `100 uF`. It models ideal, single-frequency R, L and C circuits only.
+
 ## Code layout and tests
 `index.html` loads `css/app.css` and the files in `js/`. These are classic scripts, so it still opens from disk. Their order matters, because later files extend earlier functions.
 

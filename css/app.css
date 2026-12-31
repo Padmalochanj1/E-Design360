@@ -47,3 +47,5 @@ body:not(.paper) .sheet .node.sel line,body:not(.paper) .sheet .node.sel .shape,
 .wrap{position:relative}.empty{position:absolute;top:45%;left:0;right:0;text-align:center;font-size:16px;color:#5f86ad;pointer-events:none}}
 @media screen{body:not(.paper) .sheet #frame line,body:not(.paper) .sheet #frame rect{stroke:#4d87a8}body:not(.paper) .sheet #frame text{fill:var(--ink)}}
 @media screen{.sheet #wires path.net{stroke:#ff5fa2!important;stroke-width:3.5}}
+#simDialog{width:min(640px,92vw);max-height:90vh;background:#0f1c30;color:#e6f0fa;border:1px solid #1673b8;border-radius:6px}
+#simDialog td,#simDialog th{padding:3px 6px;border-bottom:1px solid #8884}
